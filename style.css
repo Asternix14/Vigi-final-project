@@ -637,6 +637,53 @@ header .container {
   position: relative;
   filter: drop-shadow(0 0 40px var(--color-accent-glow));
   animation: float 5s ease-in-out infinite;
+  transition: filter 700ms ease;
+}
+
+.header__emblem::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 180, 253, 0.45) 0%, rgba(34, 121, 237, 0.15) 45%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 700ms ease, transform 900ms var(--ease-out);
+}
+
+.emblem__ring {
+  transition: border-color 700ms ease, box-shadow 700ms ease, opacity 700ms ease;
+}
+
+/* Desktop: the logo waits in the dark and lights up when the cursor's spotlight finds it */
+@media (hover: hover) and (pointer: fine) {
+  .emblem__img {
+    filter: brightness(0.4) saturate(0.6) drop-shadow(0 0 0 rgba(90, 180, 253, 0));
+  }
+
+  .emblem__ring {
+    opacity: 0.45;
+  }
+
+  .header__emblem:hover .emblem__img {
+    filter: brightness(1.15) saturate(1.2) drop-shadow(0 0 48px rgba(90, 180, 253, 0.85));
+  }
+
+  .header__emblem:hover::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .header__emblem:hover .emblem__ring {
+    opacity: 1;
+    border-color: rgba(90, 180, 253, 0.7);
+    box-shadow: 0 0 24px rgba(34, 121, 237, 0.35);
+  }
+
+  .header__emblem:hover .emblem__ring--2 {
+    border-color: rgba(202, 234, 249, 0.15);
+    border-top-color: var(--color-highlight);
+  }
 }
 
 .emblem__ring {
