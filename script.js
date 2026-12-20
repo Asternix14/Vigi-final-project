@@ -44,15 +44,39 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// Spotlight follows the cursor in the header (mouse only)
+// Spotlight follows the cursor in the header (mouse only), easing behind it for a smooth glide
 const header = document.querySelector("header");
 
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const target = { x: 0, y: 0 };
+  const light = { x: 0, y: 0 };
+  let frame = null;
+
+  function glide() {
+    light.x += (target.x - light.x) * 0.18;
+    light.y += (target.y - light.y) * 0.18;
+    header.style.setProperty("--x", `${light.x}px`);
+    header.style.setProperty("--y", `${light.y}px`);
+    const settled = Math.abs(target.x - light.x) < 0.5 && Math.abs(target.y - light.y) < 0.5;
+    frame = settled ? null : requestAnimationFrame(glide);
+  }
+
+  header.addEventListener("pointerenter", (event) => {
+    const box = header.getBoundingClientRect();
+    light.x = target.x = event.clientX - box.left;
+    light.y = target.y = event.clientY - box.top;
+    glide();
+    header.classList.add("is-lit");
+  });
+
   header.addEventListener("pointermove", (event) => {
     const box = header.getBoundingClientRect();
-    header.style.setProperty("--x", `${event.clientX - box.left}px`);
-    header.style.setProperty("--y", `${event.clientY - box.top}px`);
+    target.x = event.clientX - box.left;
+    target.y = event.clientY - box.top;
+    if (!frame) frame = requestAnimationFrame(glide);
   });
+
+  header.addEventListener("pointerleave", () => header.classList.remove("is-lit"));
 }
 
 // Twitch player loads only when asked, so the page stays fast
