@@ -496,11 +496,21 @@ body.is-scrolled nav {
   transition: opacity 400ms ease, transform 500ms var(--ease-out), color 300ms ease;
 }
 
-.modal__link span {
+.modal__links {
+  counter-reset: menu;
+}
+
+.modal__link::before {
+  counter-increment: menu;
+  content: counter(menu, decimal-leading-zero);
   font-family: var(--font-main);
   font-size: 13px;
   font-weight: 800;
   color: var(--color-accent);
+}
+
+.header__btn--mobile {
+  display: none;
 }
 
 .modal__link:hover {
@@ -1545,6 +1555,18 @@ MOBILE RESPONSIVENESS ↓
 }
 
 @media (max-width: 640px) {
+  /* Phones: skip the stream preview and the bio so there's less to scroll */
+  #stream,
+  #about,
+  .modal__link--desktop,
+  .header__btn--desktop {
+    display: none;
+  }
+
+  .header__btn--mobile {
+    display: inline-flex;
+  }
+
   section,
   nav,
   footer {

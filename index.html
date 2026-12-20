@@ -70,11 +70,11 @@
           </svg>
         </button>
         <div class="modal__links">
-          <a href="#stream" class="modal__link" onclick="closeMenu()"><span>01</span>Stream</a>
-          <a href="#about" class="modal__link" onclick="closeMenu()"><span>02</span>The File</a>
-          <a href="#loot" class="modal__link" onclick="closeMenu()"><span>03</span>Loot</a>
-          <a href="#squad" class="modal__link" onclick="closeMenu()"><span>04</span>Squad</a>
-          <a href="#network" class="modal__link" onclick="closeMenu()"><span>05</span>Socials</a>
+          <a href="#stream" class="modal__link modal__link--desktop" onclick="closeMenu()">Stream</a>
+          <a href="#about" class="modal__link modal__link--desktop" onclick="closeMenu()">The File</a>
+          <a href="#loot" class="modal__link" onclick="closeMenu()">Loot</a>
+          <a href="#squad" class="modal__link" onclick="closeMenu()">Squad</a>
+          <a href="#network" class="modal__link" onclick="closeMenu()">Socials</a>
           <a href="https://twitch.tv/vigi" target="_blank" rel="noopener" class="btn modal__btn">
             <span class="live__dot"></span>Watch Live on Twitch
           </a>
@@ -97,7 +97,10 @@
                 and the Vigi-Verse.
               </p>
               <div class="header__btns reveal">
-                <a href="#stream" class="btn"><span class="live__dot"></span>Catch the Stream</a>
+                <a href="#stream" class="btn header__btn--desktop"><span class="live__dot"></span>Catch the Stream</a>
+                <a href="https://twitch.tv/vigi" target="_blank" rel="noopener" class="btn header__btn--mobile"
+                  ><span class="live__dot"></span>Watch Live on Twitch</a
+                >
                 <a href="#loot" class="btn btn--ghost">Shop the Loot</a>
               </div>
             </div>
@@ -390,7 +393,7 @@
             <span class="nav__logo--text">VIGI<span class="accent">.</span></span>
           </a>
           <div class="footer__links">
-            <a href="#stream" class="footer__link">Stream</a>
+            <a href="#stream" class="footer__link modal__link--desktop">Stream</a>
             <a href="#loot" class="footer__link">Loot</a>
             <a href="#squad" class="footer__link">Squad</a>
             <a href="https://vigiloot.com" target="_blank" rel="noopener" class="footer__link">Shop</a>
