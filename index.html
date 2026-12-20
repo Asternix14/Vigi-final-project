@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141215" />
+    <title>Vigi | SG_Vigilante, Streamer &amp; Vigi-Loot</title>
+    <meta
+      name="description"
+      content="Vigi (SG_Vigilante) streams live on Twitch. Catch the stream, grab Vigi-Loot merch, join the squad and follow the Vigi-Verse."
+    />
+    <meta property="og:title" content="Vigi | SG_Vigilante" />
+    <meta
+      property="og:description"
+      content="Because every main character needs their gear. Live on Twitch, merch, memberships and more."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/og-image.svg" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="is-loading">
+    <!-- Intro: a quick "signal" flash, gone in under a second, never blocks clicks -->
+    <div class="intro" aria-hidden="true">
+      <img class="intro__logo" src="assets/logo.svg" alt="" />
+      <span class="intro__bar"></span>
+    </div>
+
+    <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+    <section id="landing">
+      <nav>
+        <div class="row nav__row">
+          <a href="#landing" class="nav__logo">
+            <img class="nav__logo--img" src="assets/logo.svg" alt="Vigi emblem" />
+            <span class="nav__logo--text">VIGI<span class="accent">.</span></span>
+          </a>
+          <div class="nav__links">
+            <a href="#stream" class="nav__link">Stream</a>
+            <a href="#about" class="nav__link">The File</a>
+            <a href="#loot" class="nav__link">Loot</a>
+            <a href="#squad" class="nav__link">Squad</a>
+            <a href="#network" class="nav__link">Socials</a>
+            <a href="https://twitch.tv/vigi" target="_blank" rel="noopener" class="nav__link nav__link--primary">
+              <span class="live__dot"></span>Watch Live
+            </a>
+          </div>
+          <button class="btn__menu" onclick="openMenu()" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="15" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div class="modal" aria-label="Menu">
+        <button class="btn__menu btn__menu--close" onclick="closeMenu()" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="modal__links">
+          <a href="#stream" class="modal__link" onclick="closeMenu()"><span>01</span>Stream</a>
+          <a href="#about" class="modal__link" onclick="closeMenu()"><span>02</span>The File</a>
+          <a href="#loot" class="modal__link" onclick="closeMenu()"><span>03</span>Loot</a>
+          <a href="#squad" class="modal__link" onclick="closeMenu()"><span>04</span>Squad</a>
+          <a href="#network" class="modal__link" onclick="closeMenu()"><span>05</span>Socials</a>
+          <a href="https://twitch.tv/vigi" target="_blank" rel="noopener" class="btn modal__btn">
+            <span class="live__dot"></span>Watch Live on Twitch
+          </a>
+        </div>
+      </div>
+
+      <header>
+        <div class="header__spotlight" aria-hidden="true"></div>
+        <div class="header__halftone" aria-hidden="true"></div>
+        <div class="container">
+          <div class="row header__row">
+            <div class="header__content">
+              <h4 class="section__tag reveal">SG_VIGILANTE · LIVE ON TWITCH</h4>
+              <h1 class="header__title reveal">
+                <span class="glitch" data-text="JUSTICE">JUSTICE</span><br />
+                IS <span class="accent">LIVE.</span>
+              </h1>
+              <p class="header__para reveal">
+                Because every main character needs their gear. Pull up for the stream, the chaos,
+                and the Vigi-Verse.
+              </p>
+              <div class="header__btns reveal">
+                <a href="#stream" class="btn"><span class="live__dot"></span>Catch the Stream</a>
+                <a href="#loot" class="btn btn--ghost">Shop the Loot</a>
+              </div>
+            </div>
+            <div class="header__emblem reveal">
+              <div class="emblem__ring emblem__ring--1"></div>
+              <div class="emblem__ring emblem__ring--2"></div>
+              <img class="emblem__img" src="assets/logo.svg" alt="Vigi's masked V emblem" />
+              <span class="emblem__stamp">WANTED<br /><small>FOR EXCESSIVE VIBES</small></span>
+            </div>
+          </div>
+        </div>
+        <a href="#stream" class="header__scroll" aria-label="Scroll to stream">
+          <span></span>
+        </a>
+      </header>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>LIVE ON TWITCH</span><span>★</span><span>VIGI-LOOT</span><span>★</span><span>JOIN THE SQUAD</span
+        ><span>★</span><span>THE VIGI-VERSE</span><span>★</span><span>MAIN CHARACTER ENERGY</span><span>★</span>
+        <span>LIVE ON TWITCH</span><span>★</span><span>VIGI-LOOT</span><span>★</span><span>JOIN THE SQUAD</span
+        ><span>★</span><span>THE VIGI-VERSE</span><span>★</span><span>MAIN CHARACTER ENERGY</span><span>★</span>
+      </div>
+    </div>
+
+    <main>
+      <section id="stream">
+        <div class="container">
+          <div class="row">
+            <h4 class="section__tag reveal">CASE 01 · THE STREAM</h4>
+            <h2 class="section__title reveal">Tune in to the <span class="accent">night shift.</span></h2>
+            <p class="section__para reveal">
+              Games, chaos, and a chat that never sleeps. Hit play to load the stream right here, or
+              head to Twitch to follow.
+            </p>
+            <div class="stream reveal">
+              <div class="stream__player" id="stream-player">
+                <button class="stream__facade" onclick="loadStream()" aria-label="Load the Twitch stream">
+                  <span class="stream__play">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+                  </span>
+                  <span class="stream__label">Load the live stream</span>
+                  <span class="stream__sub">twitch.tv/vigi</span>
+                </button>
+              </div>
+              <div class="stream__side">
+                <div class="stream__card">
+                  <h3 class="stream__card--title">Follow on Twitch</h3>
+                  <p class="stream__card--para">Get pinged the second Vigi goes live.</p>
+                  <a href="https://twitch.tv/vigi" target="_blank" rel="noopener" class="btn btn--full">Follow</a>
+                </div>
+                <div class="stream__card">
+                  <h3 class="stream__card--title">Replays &amp; clips</h3>
+                  <p class="stream__card--para">Missed it? Best moments live on YouTube.</p>
+                  <a
+                    href="https://www.youtube.com/channel/UCW9hjL_e0NuZx3-M0zRttow"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn--ghost btn--full"
+                    >YouTube</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <div class="row about__row">
+            <div class="about__dossier reveal reveal--left">
+              <div class="dossier">
+                <span class="dossier__clip"></span>
+                <div class="dossier__photo">
+                  <img src="assets/logo.svg" alt="Vigi emblem" />
+                  <span class="dossier__redacted">IDENTITY: CLASSIFIED</span>
+                </div>
+                <ul class="dossier__list">
+                  <li><span>ALIAS</span>Vigi</li>
+                  <li><span>CODENAME</span>SG_Vigilante</li>
+                  <li><span>TERRITORY</span>The Vigi-Verse</li>
+                  <li><span>STATUS</span><b class="accent">At large</b></li>
+                </ul>
+              </div>
+            </div>
+            <div class="about__content">
+              <h4 class="section__tag reveal">CASE 02 · THE FILE</h4>
+              <h2 class="section__title reveal">Who is <span class="accent">Vigi?</span></h2>
+              <!-- PLACEHOLDER: replace with Vigi's real bio -->
+              <p class="section__para about__para reveal">
+                PLACEHOLDER: A short bio in Vigi's own voice. What she streams, when she started, and
+                what makes the community the best corner of the internet.
+              </p>
+              <div class="stats">
+                <div class="stat reveal">
+                  <span class="stat__num">9</span>
+                  <span class="stat__label">Places to find her</span>
+                </div>
+                <div class="stat reveal">
+                  <span class="stat__num">4</span>
+                  <span class="stat__label">Squad tiers</span>
+                </div>
+                <div class="stat reveal">
+                  <span class="stat__num">1</span>
+                  <span class="stat__label">Main character</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="loot">
+        <div class="container">
+          <div class="row">
+            <h4 class="section__tag reveal">CASE 03 · THE LOOT</h4>
+            <h2 class="section__title reveal">Suit up, <span class="accent">main character.</span></h2>
+            <p class="section__para reveal">A few favorites from the Vigi-Loot shop. New drops land often.</p>
+            <div class="products">
+              <a href="https://vigiloot.com" target="_blank" rel="noopener" class="product reveal">
+                <div class="product__img--wrapper"><span class="product__glyph">WC</span></div>
+                <h3 class="product__title">Weapon of Choice T-Shirt</h3>
+                <span class="product__price">$17.00</span>
+              </a>
+              <a href="https://vigiloot.com" target="_blank" rel="noopener" class="product reveal">
+                <div class="product__img--wrapper"><span class="product__glyph">UwU</span></div>
+                <h3 class="product__title">UwU Beanie</h3>
+                <span class="product__price">$26.21</span>
+              </a>
+              <a href="https://vigiloot.com" target="_blank" rel="noopener" class="product reveal">
+                <div class="product__img--wrapper"><span class="product__glyph">SF</span></div>
+                <h3 class="product__title">Scotland Forever</h3>
+                <span class="product__price">$24.44</span>
+              </a>
+              <a href="https://vigiloot.com" target="_blank" rel="noopener" class="product reveal">
+                <div class="product__img--wrapper"><span class="product__glyph">SIMP</span></div>
+                <h3 class="product__title">Simp Hat</h3>
+                <span class="product__price">$18.95</span>
+              </a>
+              <a href="https://vigiloot.com" target="_blank" rel="noopener" class="product reveal">
+                <div class="product__img--wrapper"><span class="product__glyph">TB</span></div>
+                <h3 class="product__title">T-Bagging Crop Top</h3>
+                <span class="product__price">$23.00</span>
+              </a>
+              <a href="https://vigiloot.com" target="_blank" rel="noopener" class="product reveal">
+                <div class="product__img--wrapper"><span class="product__glyph">VV</span></div>
+                <h3 class="product__title">Vigi-Verse Coaster</h3>
+                <span class="product__price">$7.95</span>
+              </a>
+            </div>
+            <div class="loot__cta reveal">
+              <a href="https://vigiloot.com" target="_blank" rel="noopener" class="btn">See all the loot</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="squad">
+        <div class="container">
+          <div class="row">
+            <h4 class="section__tag reveal">CASE 04 · THE SQUAD</h4>
+            <h2 class="section__title reveal">Join the <span class="accent">squad.</span></h2>
+            <p class="section__para reveal">Monthly memberships. Go annual and save 8%.</p>
+            <div class="tiers">
+              <div class="tier reveal">
+                <span class="tier__rank">TIER 1</span>
+                <h3 class="tier__name">Sidekick</h3>
+                <p class="tier__price">$5<span>/mo</span></p>
+                <ul class="tier__perks">
+                  <li>Thank-you on the comic page</li>
+                  <li>Discord role</li>
+                  <li>Merch discounts</li>
+                </ul>
+                <a href="https://vigiloot.com" target="_blank" rel="noopener" class="btn btn--ghost btn--full">Join</a>
+              </div>
+              <div class="tier reveal">
+                <span class="tier__rank">TIER 2</span>
+                <h3 class="tier__name">Partner in Crime</h3>
+                <p class="tier__price">$20<span>/mo</span></p>
+                <ul class="tier__perks">
+                  <li>Everything in Tier 1</li>
+                  <li>Raid priority</li>
+                  <li>30-min stream coaching</li>
+                  <li>Contact referrals</li>
+                </ul>
+                <a href="https://vigiloot.com" target="_blank" rel="noopener" class="btn btn--ghost btn--full">Join</a>
+              </div>
+              <div class="tier tier--featured reveal">
+                <span class="tier__badge">MOST WANTED</span>
+                <span class="tier__rank">TIER 3</span>
+                <h3 class="tier__name">Vigilante</h3>
+                <p class="tier__price">$50<span>/mo</span></p>
+                <ul class="tier__perks">
+                  <li>Everything in Tier 2</li>
+                  <li>Up to two 1-hr coaching sessions</li>
+                  <li>Exclusive art &amp; screen savers</li>
+                  <li>Exclusive merch</li>
+                </ul>
+                <a href="https://vigiloot.com" target="_blank" rel="noopener" class="btn btn--full">Join</a>
+              </div>
+              <div class="tier reveal">
+                <span class="tier__rank">TIER 4</span>
+                <h3 class="tier__name">Inner Circle</h3>
+                <p class="tier__price">$100<span>/mo</span></p>
+                <ul class="tier__perks">
+                  <li>Everything in Tier 3</li>
+                  <li>Two 30-min calls a month</li>
+                  <li>Goal planning</li>
+                  <li>Three coaching classes a month</li>
+                </ul>
+                <a href="https://vigiloot.com" target="_blank" rel="noopener" class="btn btn--ghost btn--full">Join</a>
+              </div>
+            </div>
+            <!-- PLACEHOLDER: tier names (Sidekick, Partner in Crime, Vigilante, Inner Circle) are suggestions -->
+          </div>
+        </div>
+      </section>
+
+      <section id="network">
+        <div class="container">
+          <div class="row">
+            <h4 class="section__tag reveal">CASE 05 · THE NETWORK</h4>
+            <h2 class="section__title reveal">Find her <span class="accent">everywhere.</span></h2>
+            <div class="socials">
+              <a href="https://twitch.tv/vigi" target="_blank" rel="noopener" class="social reveal">
+                <svg viewBox="0 0 24 24"><path d="M4 2 2 6v14h5v3h3l3-3h4l5-5V2zm16 12-3 3h-5l-3 3v-3H5V4h15zM15 7h2v6h-2zm-5 0h2v6h-2z" /></svg>
+                <span class="social__name">Twitch</span><span class="social__handle">vigi</span>
+              </a>
+              <a href="https://www.youtube.com/channel/UCW9hjL_e0NuZx3-M0zRttow" target="_blank" rel="noopener" class="social reveal">
+                <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z" /></svg>
+                <span class="social__name">YouTube</span><span class="social__handle">Vigi</span>
+              </a>
+              <a href="https://discord.gg/thevigiverse" target="_blank" rel="noopener" class="social reveal">
+                <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z" /></svg>
+                <span class="social__name">Discord</span><span class="social__handle">thevigiverse</span>
+              </a>
+              <a href="https://instagram.com/thevigigram" target="_blank" rel="noopener" class="social reveal">
+                <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C3.6 2.3 2.3 3.6 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 4.3 1.5 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c4.3-.2 5.6-1.5 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-4.3-1.5-5.6-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 3 .1 4 1.1 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 3-1.1 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-3-.1-4-1.1-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5 5 4 8 3.9c1-.1 1.3-.1 4-.1z" /></svg>
+                <span class="social__name">Instagram</span><span class="social__handle">thevigigram</span>
+              </a>
+              <a href="https://www.tiktok.com/@thevigitok" target="_blank" rel="noopener" class="social reveal">
+                <svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9a4.8 4.8 0 0 1-1-.2z" /></svg>
+                <span class="social__name">TikTok</span><span class="social__handle">@thevigitok</span>
+              </a>
+              <a href="https://x.com/thevigitweet" target="_blank" rel="noopener" class="social reveal">
+                <svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4zm-1.2 17.9h1.9L6.9 4.2H4.9z" /></svg>
+                <span class="social__name">X</span><span class="social__handle">@thevigitweet</span>
+              </a>
+              <a href="https://bsky.app/profile/thevigi.bsky.social" target="_blank" rel="noopener" class="social reveal">
+                <svg viewBox="0 0 24 24"><path d="M5.2 3.1C7.9 5.1 10.9 9.3 12 11.6c1.1-2.3 4.1-6.5 6.8-8.5 2-1.5 5.2-2.6 5.2 1 0 .7-.4 6-.7 6.9-.9 3.2-4.1 4-7 3.5 5 .9 6.3 3.7 3.5 6.5-5.3 5.4-7.6-1.4-8.2-3.1l-.1-.4-.1.4c-.6 1.7-2.9 8.5-8.2 3.1-2.8-2.8-1.5-5.6 3.5-6.5-2.9.5-6.1-.3-7-3.5C.4 10.1 0 4.8 0 4.1 0 .5 3.2 1.6 5.2 3.1z" /></svg>
+                <span class="social__name">Bluesky</span><span class="social__handle">thevigi</span>
+              </a>
+              <a href="https://www.snapchat.com/add/thevigichat" target="_blank" rel="noopener" class="social reveal">
+                <svg viewBox="0 0 24 24"><path d="M12.2 2c1 0 4.3.3 5.9 3.8.5 1.2.4 3.2.3 4.8l.1.1c.2.1.6.2 1.1.1.4-.1.8 0 1 .2.4.2.4.6.4.7 0 .6-.8.9-1.3 1.1l-.6.2c-.4.1-.9.3-1 .6 0 .2 0 .4.2.7 0 0 1.4 3.2 4.6 3.7.2 0 .4.2.4.5 0 .1 0 .2-.1.3-.3.6-1.4 1.1-3.5 1.4-.1.2-.2.8-.3 1.1-.1.3-.3.4-.6.4-.3 0-.8-.2-1.6-.2-.4 0-.8 0-1.1.1-.8.1-1.4.6-2.1 1.1-1 .7-2 1.4-3.6 1.4h-.3c-1.6 0-2.6-.7-3.6-1.4-.7-.5-1.3-1-2.1-1.1-.4-.1-.8-.1-1.1-.1-.8 0-1.3.2-1.6.2s-.5-.1-.6-.4l-.3-1.1C1.8 18.8.7 18.3.4 17.7a.6.6 0 0 1 .4-.8c3.2-.5 4.6-3.7 4.6-3.7.2-.3.2-.6.2-.7-.1-.3-.6-.5-1-.6l-.6-.2c-.9-.3-1.3-.8-1.3-1.1 0-.4.4-.7.8-.9h.4c.1 0 .3 0 .4.1.5.2.9.3 1.1.1l.1-.1c-.1-1.6-.2-3.6.3-4.8C7.4 2.3 10.6 2 11.6 2z" /></svg>
+                <span class="social__name">Snapchat</span><span class="social__handle">thevigichat</span>
+              </a>
+              <a href="https://ko-fi.com/thevigi" target="_blank" rel="noopener" class="social reveal">
+                <svg viewBox="0 0 24 24"><path d="M23.9 8.4c-.8-4-4.9-4.5-4.9-4.5H.6c-.6 0-.7.8-.7.8s-.1 7.5 0 12.1c.2 2.5 2.7 2.7 2.7 2.7h8.5c2.5-.6 2.7-2.7 2.7-3.9 2.9.2 5-1.9 4.5 0 3.6 0 6.3-3.3 5.6-7.2zm-11.1 3.9c-.6.7-2.1 2-2.1 2s-.1.1-.2 0l-.1-.1c-.3-.3-2.4-2.1-2.9-2.8-.5-.8-.6-2 .4-2.6 1-.5 2 0 2.6.6.6-.5 1.6-1.1 2.6-.6 1 .6.9 1.8-.3 3.5zm6.6.5c-.5.1-.9 0-.9 0V8.1h1c.6 0 1.2.3 1.5 1.1.4 1.1-.3 3.4-1.6 3.6z" /></svg>
+                <span class="social__name">Ko-fi</span><span class="social__handle">thevigi</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="support">
+        <div class="container">
+          <div class="row row__narrow support__row reveal">
+            <span class="support__burst" aria-hidden="true">POW!</span>
+            <h2 class="section__title support__title">Back the <span class="accent">mission.</span></h2>
+            <p class="section__para support__para">
+              Every tip keeps the lights on and the stream rolling. Thank you for your support!
+            </p>
+            <div class="header__btns support__btns">
+              <a href="https://vigiloot.com" target="_blank" rel="noopener" class="btn">Send a Tip</a>
+              <a href="https://ko-fi.com/thevigi" target="_blank" rel="noopener" class="btn btn--ghost">Ko-fi</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer__container">
+        <div class="row footer__row">
+          <a href="#landing" class="nav__logo">
+            <img class="nav__logo--img" src="assets/logo.svg" alt="Vigi emblem" />
+            <span class="nav__logo--text">VIGI<span class="accent">.</span></span>
+          </a>
+          <div class="footer__links">
+            <a href="#stream" class="footer__link">Stream</a>
+            <a href="#loot" class="footer__link">Loot</a>
+            <a href="#squad" class="footer__link">Squad</a>
+            <a href="https://vigiloot.com" target="_blank" rel="noopener" class="footer__link">Shop</a>
+          </div>
+          <p class="footer__copy">© <span id="year">2026</span> Vigi · SG_Vigilante. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
