@@ -6,17 +6,21 @@ Swap these for the next streamer client.
 */
 
 :root {
-  --color-accent: #e3263b;
-  --color-accent-hover: #b81b2e;
-  --color-accent-glow: rgba(227, 38, 59, 0.45);
-  --color-highlight: #ffcc33;
-  --color-text: #e9e4da;
-  --color-muted: #9a939c;
-  --color-heading: #f5f1e8;
-  --color-border: #2e2a31;
-  --color-bg: #141215;
-  --color-bg-alt: #1b181c;
-  --color-card: #221e24;
+  /* Colors taken from Vigi's logo */
+  --color-accent: #2279ed;
+  --color-accent-hover: #0d58d6;
+  --color-accent-deep: #0021a4;
+  --color-accent-glow: rgba(34, 121, 237, 0.45);
+  --color-accent-faint: rgba(34, 121, 237, 0.22);
+  --color-highlight: #5ab4fd;
+  --color-ice: #caeaf9;
+  --color-text: #e6eeff;
+  --color-muted: #8e9ab5;
+  --color-heading: #f3f7ff;
+  --color-border: #232c45;
+  --color-bg: #0a0e1a;
+  --color-bg-alt: #0f1424;
+  --color-card: #161d31;
   --font-main: "Inter", system-ui, sans-serif;
   --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -330,7 +334,7 @@ nav {
 }
 
 body.is-scrolled nav {
-  background: rgba(20, 18, 21, 0.88);
+  background: rgba(10, 14, 26, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 1px 0 var(--color-border);
@@ -450,7 +454,7 @@ body.is-scrolled nav {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, transparent 60%, rgba(227, 38, 59, 0.18) 60%);
+  background: linear-gradient(135deg, transparent 60%, rgba(34, 121, 237, 0.18) 60%);
 }
 
 .menu--open .modal {
@@ -539,7 +543,7 @@ header {
   overflow: hidden;
   margin: 0 -32px;
   padding: 0 32px;
-  background: radial-gradient(ellipse at 70% 40%, #2a1418 0%, var(--color-bg) 60%);
+  background: radial-gradient(ellipse at 70% 40%, #0d1a3d 0%, var(--color-bg) 60%);
 }
 
 .header__spotlight {
@@ -552,7 +556,7 @@ header {
 .header__halftone {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(227, 38, 59, 0.22) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(var(--color-accent-faint) 1.5px, transparent 1.5px);
   background-size: 14px 14px;
   -webkit-mask-image: linear-gradient(115deg, transparent 45%, #000 100%);
   mask-image: linear-gradient(115deg, transparent 45%, #000 100%);
@@ -620,7 +624,7 @@ header .container {
 }
 
 .glitch::after {
-  color: #3fd0ff;
+  color: var(--color-ice);
   mix-blend-mode: screen;
   animation: glitchB 3.2s infinite steps(1);
 }
@@ -659,7 +663,7 @@ header .container {
 .emblem__ring {
   position: absolute;
   border-radius: 50%;
-  border: 2px dashed rgba(227, 38, 59, 0.5);
+  border: 2px dashed rgba(34, 121, 237, 0.5);
 }
 
 .emblem__ring--1 {
@@ -687,7 +691,7 @@ header .container {
   border: 3px solid var(--color-highlight);
   padding: 8px 14px;
   transform: rotate(-12deg);
-  background: rgba(20, 18, 21, 0.85);
+  background: rgba(10, 14, 26, 0.85);
 }
 
 .emblem__stamp small {
@@ -819,7 +823,7 @@ STREAM ↓
   justify-content: center;
   gap: 12px;
   background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 4px),
-    radial-gradient(circle at center, #2a1418, #0c0b0d 70%);
+    radial-gradient(circle at center, #0d1a3d, #05070e 70%);
 }
 
 .stream__play {
@@ -851,10 +855,10 @@ STREAM ↓
 
 @keyframes playPulse {
   70% {
-    box-shadow: 0 0 0 24px rgba(227, 38, 59, 0);
+    box-shadow: 0 0 0 24px rgba(34, 121, 237, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(227, 38, 59, 0);
+    box-shadow: 0 0 0 0 rgba(34, 121, 237, 0);
   }
 }
 
@@ -948,7 +952,7 @@ ABOUT ↓
 }
 
 .dossier__photo {
-  background: #1d1a1e;
+  background: var(--color-bg);
   padding: 32px 64px;
   position: relative;
   margin-bottom: 20px;
@@ -1064,8 +1068,8 @@ LOOT ↓
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: radial-gradient(rgba(227, 38, 59, 0.3) 1.5px, transparent 1.5px) 0 0 / 12px 12px,
-    linear-gradient(135deg, #2b252d, #17141a);
+  background: radial-gradient(rgba(34, 121, 237, 0.3) 1.5px, transparent 1.5px) 0 0 / 12px 12px,
+    linear-gradient(135deg, #1b2440, #0d1222);
 }
 
 .product__glyph {
@@ -1135,7 +1139,7 @@ SQUAD ↓
 
 .tier--featured {
   border-color: var(--color-accent);
-  background: linear-gradient(180deg, #3a1a20, var(--color-card) 60%);
+  background: linear-gradient(180deg, #10265a, var(--color-card) 60%);
 }
 
 .tier__badge {
@@ -1277,7 +1281,7 @@ SUPPORT ↓
 */
 
 #support {
-  background: linear-gradient(160deg, var(--color-accent) 0%, #7d1020 100%);
+  background: linear-gradient(160deg, var(--color-accent) 0%, var(--color-accent-deep) 100%);
   position: relative;
   overflow: hidden;
   clip-path: polygon(0 48px, 100% 0, 100% 100%, 0 100%);
@@ -1302,8 +1306,8 @@ SUPPORT ↓
 .support__burst {
   font-family: var(--font-display);
   font-size: 48px;
-  color: var(--color-bg);
-  background: var(--color-highlight);
+  color: var(--color-accent-deep);
+  background: #fff;
   padding: 12px 28px;
   clip-path: polygon(50% 0, 61% 30%, 98% 20%, 72% 50%, 100% 80%, 60% 70%, 50% 100%, 40% 70%, 0 80%, 28% 50%, 2% 20%, 39% 30%);
   margin-bottom: 16px;
@@ -1355,7 +1359,7 @@ FOOTER ↓
 
 footer {
   padding: 0 32px;
-  background: #0c0b0d;
+  background: #05070e;
 }
 
 .footer__container {
