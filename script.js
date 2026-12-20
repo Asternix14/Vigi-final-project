@@ -11,12 +11,34 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMenu();
 });
 
-// Intro flash: lift it as soon as the page is ready
-window.addEventListener("load", () => {
-  setTimeout(() => document.body.classList.remove("is-loading"), 350);
-});
-// Safety net in case a slow asset holds up the load event
-setTimeout(() => document.body.classList.remove("is-loading"), 2000);
+// Intro: aim both spotlights at the logo, then close the iris once they land
+const intro = document.querySelector(".intro");
+const INTRO_LENGTH = 2900;
+
+function aimSpotlights() {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  // Angle from each bottom-corner pivot to the screen center, clockwise from straight up
+  const left = (Math.atan2(width * 0.5 - width * 0.08, height * 0.5) * 180) / Math.PI;
+  intro.style.setProperty("--end-left", `${left}deg`);
+  intro.style.setProperty("--end-right", `${-left}deg`);
+}
+
+function endIntro() {
+  document.body.classList.remove("is-loading");
+}
+
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  endIntro();
+} else {
+  aimSpotlights();
+  const start = performance.now();
+  window.addEventListener("load", () => {
+    setTimeout(endIntro, Math.max(0, INTRO_LENGTH - (performance.now() - start)));
+  });
+  // Safety net in case a slow asset holds up the load event
+  setTimeout(endIntro, INTRO_LENGTH + 1500);
+}
 
 // Scroll reveal
 const revealItems = document.querySelectorAll(".reveal");

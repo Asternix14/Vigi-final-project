@@ -248,6 +248,12 @@ section {
   transform: none;
 }
 
+/* Hold the hero back until the intro opens */
+.is-loading header .reveal.is-visible {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
 /*
 
 INTRO & SCROLL PROGRESS ↓
@@ -258,44 +264,147 @@ INTRO & SCROLL PROGRESS ↓
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: var(--color-bg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
+  background: radial-gradient(ellipse at 50% 120%, #0d1a3d 0%, #05070e 70%);
+  overflow: hidden;
   pointer-events: none;
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 700ms var(--ease-out) 150ms;
-}
-
-.intro__logo {
-  width: 88px;
-  animation: introPop 600ms var(--ease-out);
-}
-
-.intro__bar {
-  width: 120px;
-  height: 3px;
-  background: var(--color-accent);
-  transform-origin: left;
-  animation: introBar 500ms var(--ease-out) forwards;
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 800ms cubic-bezier(0.7, 0, 0.3, 1);
+  /* Fallback: hide even if the script never runs */
+  animation: introAutoHide 0s 6s forwards;
 }
 
 body:not(.is-loading) .intro {
-  clip-path: inset(0 0 100% 0);
+  clip-path: circle(0% at 50% 50%);
+  visibility: hidden;
+  transition: clip-path 800ms cubic-bezier(0.7, 0, 0.3, 1), visibility 0s 800ms;
 }
 
-@keyframes introPop {
-  from {
-    transform: scale(0.6) rotate(-12deg);
-    opacity: 0;
+@keyframes introAutoHide {
+  to {
+    visibility: hidden;
   }
 }
 
-@keyframes introBar {
-  from {
-    transform: scaleX(0);
+/* Each beam is a huge square pivoting on a corner of the screen,
+   painted with a narrow conic wedge of light */
+.intro__beam {
+  position: absolute;
+  top: 100%;
+  width: 300vmax;
+  height: 300vmax;
+  margin: -150vmax 0 0 -150vmax;
+  background: conic-gradient(
+    from -11deg at 50% 50%,
+    transparent 0deg,
+    rgba(202, 234, 249, 0.42) 7deg,
+    rgba(202, 234, 249, 0.5) 11deg,
+    rgba(202, 234, 249, 0.42) 15deg,
+    transparent 22deg,
+    transparent 360deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0, 0, 0, 0.6) 22%, transparent 42%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0, 0, 0, 0.6) 22%, transparent 42%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: transform;
+}
+
+.intro__beam--left {
+  left: 8%;
+  transform: rotate(-35deg);
+  animation: beamLeft 1900ms cubic-bezier(0.45, 0, 0.25, 1) 150ms forwards;
+}
+
+.intro__beam--right {
+  left: 92%;
+  transform: rotate(35deg);
+  animation: beamRight 1900ms cubic-bezier(0.45, 0, 0.25, 1) 150ms forwards;
+}
+
+@keyframes beamLeft {
+  0% {
+    opacity: 0;
+    transform: rotate(-35deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  38% {
+    transform: rotate(48deg);
+  }
+  68% {
+    transform: rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--end-left, 35deg));
+  }
+}
+
+@keyframes beamRight {
+  0% {
+    opacity: 0;
+    transform: rotate(35deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  38% {
+    transform: rotate(-52deg);
+  }
+  68% {
+    transform: rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--end-right, -35deg));
+  }
+}
+
+/* The pool of light where both beams land */
+.intro__spot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(202, 234, 249, 0.35) 0%, rgba(34, 121, 237, 0.18) 40%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.4);
+  animation: spotLand 600ms var(--ease-out) 1950ms forwards;
+}
+
+@keyframes spotLand {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.intro__logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160px;
+  margin: -80px 0 0 -80px;
+  filter: brightness(0.12) saturate(0.4);
+  animation: logoLight 700ms var(--ease-out) 1950ms forwards;
+}
+
+@keyframes logoLight {
+  0% {
+    filter: brightness(0.12) saturate(0.4);
+    transform: scale(1);
+  }
+  45% {
+    filter: brightness(1.5) saturate(1.2) drop-shadow(0 0 40px rgba(90, 180, 253, 0.9));
+    transform: scale(1.12);
+  }
+  100% {
+    filter: brightness(1) saturate(1) drop-shadow(0 0 28px rgba(34, 121, 237, 0.7));
+    transform: scale(1);
   }
 }
 
@@ -1410,6 +1519,10 @@ Visitors who turn off animations in their device settings get a calm, static pag
     opacity: 1;
     transform: none;
   }
+
+  .intro {
+    display: none;
+  }
 }
 
 /*
@@ -1714,6 +1827,17 @@ MOBILE RESPONSIVENESS ↓
 
   .modal__link {
     font-size: 44px;
+  }
+
+  .intro__logo {
+    width: 120px;
+    margin: -60px 0 0 -60px;
+  }
+
+  .intro__spot {
+    width: 300px;
+    height: 300px;
+    margin: -150px 0 0 -150px;
   }
 }
 

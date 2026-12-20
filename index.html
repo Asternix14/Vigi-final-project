@@ -27,10 +27,13 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="is-loading">
-    <!-- Intro: a quick "signal" flash, gone in under a second, never blocks clicks -->
+    <!-- Intro: two spotlights sweep the dark, land on the logo, then an iris closes onto the site.
+         It never blocks clicks and is skipped for visitors who turn off motion. -->
     <div class="intro" aria-hidden="true">
+      <span class="intro__beam intro__beam--left"></span>
+      <span class="intro__beam intro__beam--right"></span>
+      <span class="intro__spot"></span>
       <img class="intro__logo" src="assets/logo.png" alt="" />
-      <span class="intro__bar"></span>
     </div>
 
     <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>

@@ -10,7 +10,7 @@ Hero (glitch title, cursor spotlight, spinning emblem) · ticker · Stream (smal
 The Stream and The File sections are hidden on phones (640px and under) to keep scrolling short. The hero button links straight to Twitch instead.
 
 ## Animations
-Intro flash, scroll progress bar, scroll reveals, diagonal mobile menu wipe, button shine, card hovers.
+Spotlight intro (two beams sweep, land on the logo, iris closes onto the site), scroll progress bar, scroll reveals, diagonal mobile menu wipe, button shine, card hovers.
 Visitors with "reduce motion" turned on get a static page.
 
 ## Before launch (PLACEHOLDER)
