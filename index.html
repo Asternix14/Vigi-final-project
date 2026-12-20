@@ -44,8 +44,8 @@
           </a>
           <div class="nav__links">
             <a href="#stream" class="nav__link">Stream</a>
-            <a href="#about" class="nav__link">The File</a>
             <a href="#loot" class="nav__link">Loot</a>
+            <a href="#about" class="nav__link">The File</a>
             <a href="#squad" class="nav__link">Squad</a>
             <a href="#network" class="nav__link">Socials</a>
             <a href="https://twitch.tv/vigi" target="_blank" rel="noopener" class="nav__link nav__link--primary">
@@ -71,8 +71,8 @@
         </button>
         <div class="modal__links">
           <a href="#stream" class="modal__link modal__link--desktop" onclick="closeMenu()">Stream</a>
-          <a href="#about" class="modal__link modal__link--desktop" onclick="closeMenu()">The File</a>
           <a href="#loot" class="modal__link" onclick="closeMenu()">Loot</a>
+          <a href="#about" class="modal__link modal__link--desktop" onclick="closeMenu()">The File</a>
           <a href="#squad" class="modal__link" onclick="closeMenu()">Squad</a>
           <a href="#network" class="modal__link" onclick="closeMenu()">Socials</a>
           <a href="https://twitch.tv/vigi" target="_blank" rel="noopener" class="btn modal__btn">
@@ -130,86 +130,33 @@
     <main>
       <section id="stream">
         <div class="container">
-          <div class="row">
-            <h4 class="section__tag reveal">CASE 01 · THE STREAM</h4>
-            <h2 class="section__title reveal">Tune in to the <span class="accent">night shift.</span></h2>
-            <p class="section__para reveal">
-              Games, chaos, and a chat that never sleeps. Hit play to load the stream right here, or
-              head to Twitch to follow.
-            </p>
-            <div class="stream reveal">
-              <div class="stream__player" id="stream-player">
-                <button class="stream__facade" onclick="loadStream()" aria-label="Load the Twitch stream">
-                  <span class="stream__play">
-                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-                  </span>
-                  <span class="stream__label">Load the live stream</span>
-                  <span class="stream__sub">twitch.tv/vigi</span>
-                </button>
-              </div>
-              <div class="stream__side">
-                <div class="stream__card">
-                  <h3 class="stream__card--title">Follow on Twitch</h3>
-                  <p class="stream__card--para">Get pinged the second Vigi goes live.</p>
-                  <a href="https://twitch.tv/vigi" target="_blank" rel="noopener" class="btn btn--full">Follow</a>
-                </div>
-                <div class="stream__card">
-                  <h3 class="stream__card--title">Replays &amp; clips</h3>
-                  <p class="stream__card--para">Missed it? Best moments live on YouTube.</p>
-                  <a
-                    href="https://www.youtube.com/channel/UCW9hjL_e0NuZx3-M0zRttow"
-                    target="_blank"
-                    rel="noopener"
-                    class="btn btn--ghost btn--full"
-                    >YouTube</a
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="about">
-        <div class="container">
-          <div class="row about__row">
-            <div class="about__dossier reveal reveal--left">
-              <div class="dossier">
-                <span class="dossier__clip"></span>
-                <div class="dossier__photo">
-                  <img src="assets/logo.png" alt="Vigi logo" />
-                  <span class="dossier__redacted">IDENTITY: CLASSIFIED</span>
-                </div>
-                <ul class="dossier__list">
-                  <li><span>ALIAS</span>Vigi</li>
-                  <li><span>CODENAME</span>SG_Vigilante</li>
-                  <li><span>TERRITORY</span>The Vigi-Verse</li>
-                  <li><span>STATUS</span><b class="accent">At large</b></li>
-                </ul>
-              </div>
-            </div>
-            <div class="about__content">
-              <h4 class="section__tag reveal">CASE 02 · THE FILE</h4>
-              <h2 class="section__title reveal">Who is <span class="accent">Vigi?</span></h2>
-              <!-- PLACEHOLDER: replace with Vigi's real bio -->
-              <p class="section__para about__para reveal">
-                PLACEHOLDER: A short bio in Vigi's own voice. What she streams, when she started, and
-                what makes the community the best corner of the internet.
+          <div class="row stream__row">
+            <div class="stream__content">
+              <h4 class="section__tag reveal">CASE 01 · THE STREAM</h4>
+              <h2 class="section__title reveal">Tune in to the <span class="accent">night shift.</span></h2>
+              <p class="section__para reveal">
+                Games, chaos, and a chat that never sleeps. Hit play to load the stream right here, or
+                follow so you never miss a drop.
               </p>
-              <div class="stats">
-                <div class="stat reveal">
-                  <span class="stat__num">9</span>
-                  <span class="stat__label">Places to find her</span>
-                </div>
-                <div class="stat reveal">
-                  <span class="stat__num">4</span>
-                  <span class="stat__label">Squad tiers</span>
-                </div>
-                <div class="stat reveal">
-                  <span class="stat__num">1</span>
-                  <span class="stat__label">Main character</span>
-                </div>
+              <div class="header__btns reveal">
+                <a href="https://twitch.tv/vigi" target="_blank" rel="noopener" class="btn">Follow on Twitch</a>
+                <a
+                  href="https://www.youtube.com/channel/UCW9hjL_e0NuZx3-M0zRttow"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn--ghost"
+                  >Replays on YouTube</a
+                >
               </div>
+            </div>
+            <div class="stream__player reveal" id="stream-player">
+              <button class="stream__facade" onclick="loadStream()" aria-label="Load the Twitch stream">
+                <span class="stream__play">
+                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+                </span>
+                <span class="stream__label">Load the live stream</span>
+                <span class="stream__sub">twitch.tv/vigi</span>
+              </button>
             </div>
           </div>
         </div>
@@ -218,7 +165,7 @@
       <section id="loot">
         <div class="container">
           <div class="row">
-            <h4 class="section__tag reveal">CASE 03 · THE LOOT</h4>
+            <h4 class="section__tag reveal">CASE 02 · THE LOOT</h4>
             <h2 class="section__title reveal">Suit up, <span class="accent">main character.</span></h2>
             <p class="section__para reveal">A few favorites from the Vigi-Loot shop. New drops land often.</p>
             <div class="products">
@@ -259,6 +206,52 @@
           </div>
         </div>
       </section>
+
+      <section id="about">
+        <div class="container">
+          <div class="row about__row">
+            <div class="about__dossier reveal reveal--left">
+              <div class="dossier">
+                <span class="dossier__clip"></span>
+                <div class="dossier__photo">
+                  <img src="assets/logo.png" alt="Vigi logo" />
+                  <span class="dossier__redacted">IDENTITY: CLASSIFIED</span>
+                </div>
+                <ul class="dossier__list">
+                  <li><span>ALIAS</span>Vigi</li>
+                  <li><span>CODENAME</span>SG_Vigilante</li>
+                  <li><span>TERRITORY</span>The Vigi-Verse</li>
+                  <li><span>STATUS</span><b class="accent">At large</b></li>
+                </ul>
+              </div>
+            </div>
+            <div class="about__content">
+              <h4 class="section__tag reveal">CASE 03 · THE FILE</h4>
+              <h2 class="section__title reveal">Who is <span class="accent">Vigi?</span></h2>
+              <!-- PLACEHOLDER: replace with Vigi's real bio -->
+              <p class="section__para about__para reveal">
+                PLACEHOLDER: A short bio in Vigi's own voice. What she streams, when she started, and
+                what makes the community the best corner of the internet.
+              </p>
+              <div class="stats">
+                <div class="stat reveal">
+                  <span class="stat__num">9</span>
+                  <span class="stat__label">Places to find her</span>
+                </div>
+                <div class="stat reveal">
+                  <span class="stat__num">4</span>
+                  <span class="stat__label">Squad tiers</span>
+                </div>
+                <div class="stat reveal">
+                  <span class="stat__num">1</span>
+                  <span class="stat__label">Main character</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
 
       <section id="squad">
         <div class="container">

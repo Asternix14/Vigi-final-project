@@ -801,13 +801,22 @@ STREAM ↓
 
 */
 
-.stream {
+.stream__row {
   display: flex;
-  gap: 24px;
+  align-items: center;
+  gap: 56px;
+}
+
+.stream__content {
+  flex: 1 1 50%;
+}
+
+.stream__content .section__para {
+  margin-bottom: 32px;
 }
 
 .stream__player {
-  flex: 1 1 auto;
+  flex: 0 0 520px;
   aspect-ratio: 16 / 9;
   background: #000;
   position: relative;
@@ -881,34 +890,6 @@ STREAM ↓
 
 .stream__sub {
   font-size: 14px;
-  color: var(--color-muted);
-}
-
-.stream__side {
-  flex: 0 0 300px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.stream__card {
-  flex: 1;
-  background: var(--color-card);
-  border-left: 4px solid var(--color-accent);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.stream__card--title {
-  font-size: 32px;
-}
-
-.stream__card--para {
-  font-size: 15px;
-  line-height: 1.5;
   color: var(--color-muted);
 }
 
@@ -1474,13 +1455,12 @@ MOBILE RESPONSIVENESS ↓
     font-size: 26px;
   }
 
-  .stream {
-    flex-direction: column;
+  .stream__row {
+    gap: 32px;
   }
 
-  .stream__side {
-    flex-basis: auto;
-    flex-direction: row;
+  .stream__player {
+    flex-basis: 400px;
   }
 
   .about__row {
@@ -1531,6 +1511,15 @@ MOBILE RESPONSIVENESS ↓
 
   .header__scroll {
     display: none;
+  }
+
+  .stream__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stream__player {
+    flex-basis: auto;
   }
 
   .about__row {
@@ -1618,48 +1607,6 @@ MOBILE RESPONSIVENESS ↓
   .ticker__track span {
     font-size: 22px;
     padding: 8px 10px;
-  }
-
-  .stream__player {
-    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-  }
-
-  .stream__play {
-    width: 64px;
-    height: 64px;
-  }
-
-  .stream__play svg {
-    width: 28px;
-  }
-
-  .stream__label {
-    font-size: 24px;
-  }
-
-  .stream__side {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  /* Condense on phones: shorter cards, no repeated copy */
-  .stream__card {
-    padding: 20px;
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .stream__card--para {
-    display: none;
-  }
-
-  .stream__card .btn {
-    width: auto;
-    padding: 12px 20px;
-  }
-
-  .stream__card--title {
-    font-size: 24px;
   }
 
   .about__dossier {
