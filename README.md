@@ -1,4 +1,4 @@
-# Vigi (SG_Vigilante) streamer site
+# Vigi streamer site
 
 One-page, vigilante-themed site for streamer Vigi. Content comes from https://vigiloot.com.
 Plain HTML, CSS and vanilla JS, no build step: open `index.html` in a browser.
