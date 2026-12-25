@@ -19,15 +19,63 @@ function syncHoliday() {
   holidayButton.setAttribute("aria-pressed", String(on));
 }
 
+// Falling snow, drawn only while the holiday theme is on
+const snow = document.querySelector(".snow");
+const snowContext = snow.getContext("2d");
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+let flakes = [];
+let snowFrame = null;
+
+function fillSnow() {
+  snow.width = window.innerWidth;
+  snow.height = window.innerHeight;
+  const count = Math.min(140, Math.round(snow.width / 10));
+  flakes = Array.from({ length: count }, () => ({
+    x: Math.random() * snow.width,
+    y: Math.random() * snow.height,
+    size: 1 + Math.random() * 2.5,
+    speed: 0.4 + Math.random() * 0.9,
+    sway: Math.random() * Math.PI * 2,
+  }));
+}
+
+function drawSnow() {
+  snowContext.clearRect(0, 0, snow.width, snow.height);
+  snowContext.fillStyle = "rgba(235, 245, 255, 0.8)";
+  flakes.forEach((flake) => {
+    flake.y = (flake.y + flake.speed) % snow.height;
+    flake.sway += 0.01;
+    snowContext.beginPath();
+    snowContext.arc(flake.x + Math.sin(flake.sway) * 16, flake.y, flake.size, 0, Math.PI * 2);
+    snowContext.fill();
+  });
+  // With reduced motion the flakes are drawn once and stay still
+  snowFrame = calm.matches ? null : requestAnimationFrame(drawSnow);
+}
+
+function runSnow() {
+  cancelAnimationFrame(snowFrame);
+  if (!document.documentElement.classList.contains("holiday")) return;
+  fillSnow();
+  drawSnow();
+}
+
+window.addEventListener("resize", runSnow);
+
+const lights = document.querySelector(".lights");
+for (let i = 0; i < 48; i++) lights.appendChild(document.createElement("span"));
+
 function toggleHoliday() {
   const on = document.documentElement.classList.toggle("holiday");
   try {
     localStorage.setItem("holiday", on ? "on" : "off");
   } catch (error) {}
   syncHoliday();
+  runSnow();
 }
 
 syncHoliday();
+runSnow();
 
 // Scroll reveal
 const revealItems = document.querySelectorAll(".reveal");

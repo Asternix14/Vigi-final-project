@@ -540,6 +540,66 @@ body.is-scrolled nav {
 
 /*
 
+HOLIDAY: SNOW & STRING LIGHTS ↓
+
+*/
+
+.snow,
+.lights {
+  display: none;
+}
+
+.holiday .snow {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* A wire of bulbs hanging from the bottom of the nav bar */
+.holiday .lights {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  height: 32px;
+  padding: 0 8px;
+  border-top: 2px solid #1f4d36;
+  pointer-events: none;
+}
+
+.lights span {
+  --bulb: #ff3b4e;
+  width: 10px;
+  height: 15px;
+  margin-top: 4px;
+  flex-shrink: 0;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  box-shadow: 0 0 12px 3px var(--bulb);
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+
+.lights span:nth-child(4n + 2) { --bulb: #2fd27a; animation-delay: 450ms; }
+.lights span:nth-child(4n + 3) { --bulb: #ffc53d; animation-delay: 900ms; }
+.lights span:nth-child(4n) { --bulb: #4db5ff; animation-delay: 1350ms; }
+.lights span:nth-child(even) { margin-top: 10px; }
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 3px 0 var(--bulb);
+  }
+}
+
+/*
+
 HEADER ↓
 
 */
