@@ -600,6 +600,92 @@ HOLIDAY: SNOW & STRING LIGHTS ↓
 
 /*
 
+HOLIDAY: DECORATIONS ↓
+
+*/
+
+.festive,
+.emblem__hat {
+  display: none;
+}
+
+.section__tag span {
+  color: inherit;
+}
+
+.holiday .regular {
+  display: none;
+}
+
+.holiday .festive {
+  display: inline;
+}
+
+/* Santa hats on the hero logo and the nav logo */
+.holiday .emblem__hat {
+  display: block;
+  position: absolute;
+  width: 52%;
+  top: -17%;
+  left: 2%;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+
+.holiday .nav__logo {
+  position: relative;
+}
+
+.holiday .nav__logo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 26px;
+  height: 22px;
+  top: -9px;
+  left: -5px;
+  background: url("assets/santa-hat.svg") center / contain no-repeat;
+  transform: rotate(-20deg);
+}
+
+/* Candy-cane stripes on the ticker and section markers */
+.holiday .ticker {
+  background: repeating-linear-gradient(-45deg, #c8102e 0 24px, #ab0c26 24px 48px);
+}
+
+.holiday .section__tag::before {
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, #e3263b 0 5px, #fff 5px 10px);
+}
+
+/* A little snow resting on top of the cards */
+.holiday .product,
+.holiday .tier,
+.holiday .stat,
+.holiday .social,
+.holiday .stream__player {
+  border-top: 5px solid #eef6ff;
+  border-radius: 10px 10px 0 0;
+}
+
+/* Snow drift above the footer */
+.holiday footer {
+  position: relative;
+}
+
+.holiday footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C40 4 90 6 130 20s90 16 130 2 100-18 140-2v20z' fill='%23eef6ff'/%3E%3C/svg%3E") bottom left / 400px 40px repeat-x;
+  pointer-events: none;
+}
+
+/*
+
 HEADER ↓
 
 */

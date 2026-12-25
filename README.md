@@ -13,6 +13,9 @@ The Stream and The File sections are hidden on phones (640px and under) to keep 
 Desktop cursor spotlight that reveals the part of the logo it passes over, scroll progress bar, scroll reveals, diagonal mobile menu wipe, button shine, card hovers.
 Visitors with "reduce motion" turned on get a static page.
 
+## Holiday mode
+The snowflake button in the top-right corner turns on snow, string lights, Santa hats, candy-cane stripes and snow-capped cards. It is off by default and remembers the visitor's choice.
+
 ## Before launch (PLACEHOLDER)
 - Vigi's real bio in the About section.
 - Tier names (Sidekick, Partner in Crime, Vigilante, Inner Circle) are suggestions; the shop only says Tier 1 to 4.
