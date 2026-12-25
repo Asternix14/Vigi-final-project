@@ -25,6 +25,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      // Restore the holiday theme before the page paints, so it doesn't flash
+      try {
+        if (localStorage.getItem("holiday") === "on") document.documentElement.classList.add("holiday");
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
@@ -36,6 +42,7 @@
             <img class="nav__logo--img" src="assets/logo.png" alt="Vigi logo" />
             <span class="nav__logo--text">VIGI<span class="accent">.</span></span>
           </a>
+          <div class="nav__right">
           <div class="nav__links">
             <a href="#stream" class="nav__link">Stream</a>
             <a href="#loot" class="nav__link">Loot</a>
@@ -46,6 +53,11 @@
               <span class="live__dot"></span>Watch Live
             </a>
           </div>
+          <button class="btn__holiday" onclick="toggleHoliday()" aria-pressed="false" aria-label="Holiday theme" title="Holiday theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M3.300 7l17.400 10M3.300 17l17.400-10M9.500 3.500 12 6l2.500-2.500M9.500 20.500 12 18l2.500 2.500M3.500 10.500 6.800 9.600 5.900 6.200M20.500 13.500l-3.300.9.900 3.400M5.900 17.800l.9-3.4-3.3-.900M18.100 6.200l-.9 3.400 3.3.9" />
+            </svg>
+          </button>
           <button class="btn__menu" onclick="openMenu()" aria-label="Open menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
               <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -53,6 +65,7 @@
               <line x1="3" y1="18" x2="15" y2="18"></line>
             </svg>
           </button>
+          </div>
         </div>
       </nav>
 

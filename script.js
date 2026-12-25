@@ -11,6 +11,24 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMenu();
 });
 
+// Holiday theme on/off, remembered for the next visit
+const holidayButton = document.querySelector(".btn__holiday");
+
+function syncHoliday() {
+  const on = document.documentElement.classList.contains("holiday");
+  holidayButton.setAttribute("aria-pressed", String(on));
+}
+
+function toggleHoliday() {
+  const on = document.documentElement.classList.toggle("holiday");
+  try {
+    localStorage.setItem("holiday", on ? "on" : "off");
+  } catch (error) {}
+  syncHoliday();
+}
+
+syncHoliday();
+
 // Scroll reveal
 const revealItems = document.querySelectorAll(".reveal");
 

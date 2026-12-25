@@ -377,6 +377,51 @@ body.is-scrolled nav {
   background: var(--color-accent-hover);
 }
 
+.nav__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav__right .nav__links {
+  margin-right: 8px;
+}
+
+.btn__holiday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  transition: background 300ms ease, border-color 300ms ease, transform 300ms var(--ease-out);
+}
+
+.btn__holiday svg {
+  width: 22px;
+}
+
+.btn__holiday svg,
+.btn__holiday svg * {
+  stroke: var(--color-ice);
+}
+
+.btn__holiday:hover {
+  border-color: var(--color-ice);
+  transform: rotate(30deg);
+}
+
+.btn__holiday[aria-pressed="true"] {
+  background: #c8102e;
+  border-color: #fff;
+}
+
+.btn__holiday[aria-pressed="true"] svg * {
+  stroke: #fff;
+}
+
 .btn__menu {
   display: none;
   width: 44px;
