@@ -50,6 +50,7 @@ const header = document.querySelector("header");
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const target = { x: 0, y: 0 };
   const light = { x: 0, y: 0 };
+  const litLogo = document.querySelector(".emblem__img--lit");
   let frame = null;
 
   function glide() {
@@ -57,16 +58,21 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     light.y += (target.y - light.y) * 0.18;
     header.style.setProperty("--x", `${light.x}px`);
     header.style.setProperty("--y", `${light.y}px`);
-    const settled = Math.abs(target.x - light.x) < 0.5 && Math.abs(target.y - light.y) < 0.5;
-    frame = settled ? null : requestAnimationFrame(glide);
+    // Same spot, measured from the logo's corner, so only that part of it lights up
+    const box = header.getBoundingClientRect();
+    const logo = litLogo.getBoundingClientRect();
+    litLogo.style.setProperty("--lx", `${light.x + box.left - logo.left}px`);
+    litLogo.style.setProperty("--ly", `${light.y + box.top - logo.top}px`);
+    // Keep running while lit: the logo floats and the page can scroll under a still cursor
+    frame = header.classList.contains("is-lit") ? requestAnimationFrame(glide) : null;
   }
 
   header.addEventListener("pointerenter", (event) => {
     const box = header.getBoundingClientRect();
     light.x = target.x = event.clientX - box.left;
     light.y = target.y = event.clientY - box.top;
-    glide();
     header.classList.add("is-lit");
+    if (!frame) glide();
   });
 
   header.addEventListener("pointermove", (event) => {
