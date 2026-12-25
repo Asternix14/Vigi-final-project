@@ -557,6 +557,13 @@ HOLIDAY: SNOW & STRING LIGHTS ↓
   height: 100%;
   z-index: 40;
   pointer-events: none;
+  animation: snowIn 1.5s ease;
+}
+
+@keyframes snowIn {
+  from {
+    opacity: 0;
+  }
 }
 
 /* A wire of bulbs hanging from the bottom of the nav bar */

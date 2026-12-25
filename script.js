@@ -29,25 +29,42 @@ let snowFrame = null;
 function fillSnow() {
   snow.width = window.innerWidth;
   snow.height = window.innerHeight;
-  const count = Math.min(140, Math.round(snow.width / 10));
+  const count = Math.min(80, Math.round(snow.width / 18));
   flakes = Array.from({ length: count }, () => ({
     x: Math.random() * snow.width,
     y: Math.random() * snow.height,
-    size: 1 + Math.random() * 2.5,
-    speed: 0.4 + Math.random() * 0.9,
+    size: 1.5 + Math.random() * 2.5,
+    speed: 14 + Math.random() * 22, // pixels per second
     sway: Math.random() * Math.PI * 2,
+    alpha: 0.2 + Math.random() * 0.35,
   }));
 }
 
-function drawSnow() {
+// One soft-edged flake, drawn once and reused for all of them
+const flakeImage = document.createElement("canvas");
+flakeImage.width = flakeImage.height = 32;
+const flakeContext = flakeImage.getContext("2d");
+const softness = flakeContext.createRadialGradient(16, 16, 0, 16, 16, 16);
+softness.addColorStop(0, "rgba(240, 248, 255, 1)");
+softness.addColorStop(0.45, "rgba(240, 248, 255, 0.7)");
+softness.addColorStop(1, "rgba(240, 248, 255, 0)");
+flakeContext.fillStyle = softness;
+flakeContext.fillRect(0, 0, 32, 32);
+
+let lastTime = 0;
+
+function drawSnow(time = 0) {
+  // Seconds since the last frame, capped so flakes don't jump after a tab switch
+  const step = lastTime && time ? Math.min((time - lastTime) / 1000, 0.05) : 0;
+  lastTime = time;
   snowContext.clearRect(0, 0, snow.width, snow.height);
-  snowContext.fillStyle = "rgba(235, 245, 255, 0.8)";
   flakes.forEach((flake) => {
-    flake.y = (flake.y + flake.speed) % snow.height;
-    flake.sway += 0.01;
-    snowContext.beginPath();
-    snowContext.arc(flake.x + Math.sin(flake.sway) * 16, flake.y, flake.size, 0, Math.PI * 2);
-    snowContext.fill();
+    flake.y += flake.speed * step;
+    if (flake.y > snow.height + 8) flake.y = -8;
+    flake.sway += 0.5 * step;
+    const x = flake.x + Math.sin(flake.sway) * 22;
+    snowContext.globalAlpha = flake.alpha;
+    snowContext.drawImage(flakeImage, x - flake.size, flake.y - flake.size, flake.size * 2, flake.size * 2);
   });
   // With reduced motion the flakes are drawn once and stay still
   snowFrame = calm.matches ? null : requestAnimationFrame(drawSnow);
@@ -57,6 +74,7 @@ function runSnow() {
   cancelAnimationFrame(snowFrame);
   if (!document.documentElement.classList.contains("holiday")) return;
   fillSnow();
+  lastTime = 0;
   drawSnow();
 }
 
