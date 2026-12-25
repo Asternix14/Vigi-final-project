@@ -562,7 +562,7 @@ HOLIDAY: SNOW & STRING LIGHTS ↓
 /* A wire of bulbs hanging from the bottom of the nav bar */
 .holiday .lights {
   display: flex;
-  justify-content: space-between;
+  gap: 22px;
   position: absolute;
   top: 100%;
   left: 0;

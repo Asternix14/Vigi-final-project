@@ -63,7 +63,7 @@ function runSnow() {
 window.addEventListener("resize", runSnow);
 
 const lights = document.querySelector(".lights");
-for (let i = 0; i < 48; i++) lights.appendChild(document.createElement("span"));
+for (let i = 0; i < 120; i++) lights.appendChild(document.createElement("span"));
 
 function toggleHoliday() {
   const on = document.documentElement.classList.toggle("holiday");
