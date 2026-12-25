@@ -574,8 +574,9 @@ HOLIDAY: SNOW & STRING LIGHTS ↓
   top: 100%;
   left: 0;
   right: 0;
+  /* Tall enough for the whole glow; overflow is only there to hide the spare bulbs */
   overflow: hidden;
-  height: 32px;
+  height: 64px;
   padding: 0 8px;
   border-top: 2px solid #1f4d36;
   pointer-events: none;
@@ -585,18 +586,18 @@ HOLIDAY: SNOW & STRING LIGHTS ↓
   --bulb: #ff3b4e;
   width: 10px;
   height: 15px;
-  margin-top: 4px;
+  margin-top: 6px;
   flex-shrink: 0;
   border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
   background: var(--bulb);
-  box-shadow: 0 0 12px 3px var(--bulb);
+  box-shadow: 0 0 14px 3px var(--bulb);
   animation: twinkle 1.8s ease-in-out infinite;
 }
 
 .lights span:nth-child(4n + 2) { --bulb: #2fd27a; animation-delay: 450ms; }
 .lights span:nth-child(4n + 3) { --bulb: #ffc53d; animation-delay: 900ms; }
 .lights span:nth-child(4n) { --bulb: #4db5ff; animation-delay: 1350ms; }
-.lights span:nth-child(even) { margin-top: 10px; }
+.lights span:nth-child(even) { margin-top: 12px; }
 
 @keyframes twinkle {
   50% {
